@@ -214,7 +214,75 @@
     }
 
     /* =========================================
-       3. 右側滑出式島嶼屬性編輯面板
+       3. 左下角海洋生態與帆船微調面板
+       ========================================= */
+    .ocean-control-card {
+      position: fixed;
+      bottom: 54px;
+      left: 16px;
+      z-index: 18;
+      width: 268px;
+      background: var(--glass-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-soft);
+      padding: 12px 14px;
+      transition: background 0.35s ease, border-color 0.35s ease;
+    }
+
+    .ocean-card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 10px;
+      cursor: pointer;
+    }
+
+    .ocean-card-body {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .ocean-control-card.collapsed .ocean-card-body {
+      display: none;
+    }
+
+    .ocean-control-card.collapsed .ocean-card-header {
+      margin-bottom: 0;
+    }
+
+    .mini-row {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .mini-row label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-main);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .mini-badge {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--primary);
+      background: rgba(14, 165, 233, 0.16);
+      padding: 1px 7px;
+      border-radius: 999px;
+    }
+
+    /* =========================================
+       4. 右側滑出式島嶼屬性編輯面板
        ========================================= */
     .editor-panel {
       position: fixed;
@@ -417,7 +485,7 @@
     }
 
     /* =========================================
-       4. 島嶼上方浮動名稱標籤（3D 投影跟隨）
+       5. 島嶼上方浮動名稱標籤（3D 投影跟隨）
        ========================================= */
     #labels-layer {
       position: fixed;
@@ -470,7 +538,7 @@
     }
 
     /* =========================================
-       5. 底部操作提示與 Toast 通知
+       6. 底部操作提示與 Toast 通知
        ========================================= */
     .bottom-hint {
       position: fixed;
@@ -521,6 +589,12 @@
       .brand-text p {
         display: none;
       }
+      .ocean-control-card {
+        bottom: auto;
+        top: 86px;
+        left: 12px;
+        width: 220px;
+      }
       .editor-panel {
         top: auto;
         bottom: 12px;
@@ -552,7 +626,7 @@
       <div class="brand-icon">⬡</div>
       <div class="brand-text">
         <h1>六邊形海洋島嶼 3D 首頁編輯器</h1>
-        <p id="mode-subtitle">目前為「編輯模式」：點擊六邊形島嶼可調整外觀與網址</p>
+        <p id="mode-subtitle">目前為「編輯模式」：可直接在海面拖曳島嶼，或點擊調整外觀與網址</p>
       </div>
     </div>
 
@@ -577,6 +651,32 @@
     </div>
   </header>
 
+  <!-- 左下角海洋生態與帆船微調面板 -->
+  <section id="ocean-control-card" class="ocean-control-card" aria-label="海鷗與帆船生態設定">
+    <div class="ocean-card-header" id="ocean-card-toggle" title="點擊收合或展開">
+      <span>⛵ 海鷗與帆船生態控制</span>
+      <span id="ocean-card-arrow">▾</span>
+    </div>
+    <div class="ocean-card-body">
+      <div class="mini-row">
+        <label>🕊️ 海鷗數量 <span class="mini-badge" id="val-gull-count">5 隻</span></label>
+        <input type="range" id="range-gull-count" min="0" max="15" step="1" value="5" />
+      </div>
+      <div class="mini-row">
+        <label>💨 海鷗飛翔速度 <span class="mini-badge" id="val-gull-speed">1.0x</span></label>
+        <input type="range" id="range-gull-speed" min="0.3" max="2.5" step="0.1" value="1.0" />
+      </div>
+      <div class="mini-row">
+        <label>🧭 海鷗盤旋範圍 <span class="mini-badge" id="val-gull-radius">1.0x</span></label>
+        <input type="range" id="range-gull-radius" min="0.5" max="2.0" step="0.1" value="1.0" />
+      </div>
+      <div class="mini-row">
+        <label>⛵ 巡航小帆船數量 <span class="mini-badge" id="val-boat-count">3 艘</span></label>
+        <input type="range" id="range-boat-count" min="0" max="6" step="1" value="3" />
+      </div>
+    </div>
+  </section>
+
   <!-- 右側島嶼屬性編輯面板 -->
   <aside id="editor-panel" class="editor-panel" aria-label="島嶼屬性編輯器">
     <div class="panel-header">
@@ -598,9 +698,9 @@
         </div>
       </div>
 
-      <!-- 2. 建築自由搭配 -->
+      <!-- 2. 建築自由搭配（已擴充風車磨坊、海邊咖啡屋、日式鳥居） -->
       <div>
-        <div class="section-title">2. 獨特建築搭配</div>
+        <div class="section-title">2. 獨特建築搭配（8 款精選建築）</div>
         <div class="form-group">
           <label for="select-building">建築款式</label>
           <select id="select-building">
@@ -609,6 +709,9 @@
             <option value="modern">🏢 現代玻璃大樓（公司 / 服務介紹）</option>
             <option value="cabin">🏡 溫馨小木屋（個人日誌 / 關於我）</option>
             <option value="observatory">🔭 天文台圓頂（實驗室 / 技術研究）</option>
+            <option value="windmill">🎡 風車磨坊（動態旋轉風車 / 創意工坊）</option>
+            <option value="cafe">☕ 海邊咖啡屋（遮陽傘露台 / 聯絡社群）</option>
+            <option value="torii">⛩️ 日式鳥居（紅柱神門與石燈籠 / 靈感殿堂）</option>
           </select>
         </div>
         <div class="form-group">
@@ -680,7 +783,7 @@
 
   <!-- 底部操作提示 -->
   <div class="bottom-hint" id="bottom-hint">
-    🖱️ 左鍵拖曳：旋轉視角 ｜ 滾輪：縮放遠近 ｜ 右鍵拖曳：平移海面 ｜ 點擊六邊形島嶼：選取編輯
+    🖱️ 按住島嶼拖曳：直接在海面移動位置 ｜ 空白處拖曳：旋轉視角 ｜ 滾輪：縮放遠近
   </div>
 
   <!-- 輕量提示氣泡 -->
@@ -690,7 +793,17 @@
     /* =========================================================================
        1. 狀態管理與預設資料（自動儲存於 localStorage）
        ========================================================================= */
-    const STORAGE_KEY = 'hex_ocean_island_3d_portal_v1';
+    const STORAGE_KEY = 'hex_ocean_island_3d_portal_v3';
+    const ALL_BUILDING_TYPES = [
+      'lighthouse',
+      'castle',
+      'modern',
+      'cabin',
+      'observatory',
+      'windmill',
+      'cafe',
+      'torii'
+    ];
 
     const DEFAULT_ISLANDS = [
       {
@@ -719,35 +832,55 @@
       },
       {
         id: 'hex-island-3',
-        name: '技術實驗天文台',
+        name: '微風農莊風車',
         url: 'https://developer.mozilla.org',
         x: 15,
         z: -6,
-        scale: 1.0,
+        scale: 1.05,
         rotation: 120,
-        buildingType: 'observatory',
+        buildingType: 'windmill',
         buildingColor: '#0ea5e9',
-        nature: ['rock', 'pine']
+        nature: ['flower', 'pine']
       },
       {
         id: 'hex-island-4',
-        name: '生活隨筆小木屋',
+        name: '海岸咖啡露台',
         url: 'https://www.wikipedia.org',
-        x: 3,
+        x: 4,
         z: 14,
-        scale: 0.95,
+        scale: 1.0,
         rotation: 180,
-        buildingType: 'cabin',
+        buildingType: 'cafe',
         buildingColor: '#10b981',
-        nature: ['palm', 'flower', 'rock']
+        nature: ['palm', 'rock']
+      },
+      {
+        id: 'hex-island-5',
+        name: '海上鳥居神社',
+        url: 'https://www.youtube.com',
+        x: -13,
+        z: 11,
+        scale: 1.0,
+        rotation: 30,
+        buildingType: 'torii',
+        buildingColor: '#ef4444',
+        nature: ['pine', 'rock', 'flower']
       }
     ];
+
+    const DEFAULT_OCEAN_LIFE = {
+      gullCount: 5,
+      gullSpeed: 1.0,
+      gullRadius: 1.0,
+      boatCount: 3
+    };
 
     let appState = {
       timeOfDay: 'day', // 'day' | 'night'
       mode: 'edit',      // 'edit' | 'preview'
       selectedId: null,
-      islands: []
+      islands: [],
+      oceanLife: { ...DEFAULT_OCEAN_LIFE }
     };
 
     function loadState() {
@@ -758,17 +891,30 @@
           if (Array.isArray(parsed) && parsed.length > 0) {
             appState.islands = parsed;
             return;
+          } else if (parsed && Array.isArray(parsed.islands) && parsed.islands.length > 0) {
+            appState.islands = parsed.islands;
+            if (parsed.oceanLife) {
+              appState.oceanLife = { ...DEFAULT_OCEAN_LIFE, ...parsed.oceanLife };
+            }
+            return;
           }
         }
       } catch (e) {
         console.warn('讀取本機存檔失敗，使用預設資料：', e);
       }
       appState.islands = JSON.parse(JSON.stringify(DEFAULT_ISLANDS));
+      appState.oceanLife = { ...DEFAULT_OCEAN_LIFE };
     }
 
     function saveState() {
       try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState.islands));
+        localStorage.setItem(
+          STORAGE_KEY,
+          JSON.stringify({
+            islands: appState.islands,
+            oceanLife: appState.oceanLife
+          })
+        );
       } catch (e) {
         console.warn('儲存至本機失敗：', e);
       }
@@ -786,7 +932,7 @@
     }
 
     /* =========================================================================
-       2. Three.js 3D 場景初始化（Low-Poly 六邊形海島、日夜光影、星空與海鷗）
+       2. Three.js 3D 場景初始化（Low-Poly 六邊形海島、日夜光影、星空、海鷗與小帆船）
        ========================================================================= */
     const container = document.getElementById('canvas-container');
     const scene = new THREE.Scene();
@@ -794,7 +940,7 @@
     scene.fog = new THREE.FogExp2(0x93c5fd, 0.007);
 
     const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 600);
-    camera.position.set(0, 28, 42);
+    camera.position.set(0, 29, 44);
 
     const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
     renderer.setSize(window.innerWidth, window.innerHeight);
@@ -910,7 +1056,14 @@
     nightSkyGroup.add(starsPoints);
     scene.add(nightSkyGroup);
 
-    // 建立海面上盤旋飛翔的海鷗群組（白天與黑夜皆保留飛翔）
+    // 收集所有夜間會發光的燈光材質（建築窗戶 + 石燈籠 + 帆船船燈）
+    const nightEmissiveMaterials = [];
+    // 收集所有需要持續旋轉的風車葉輪
+    const windmillBladesList = [];
+
+    /* =========================================================================
+       2-1. 海鷗群組與小帆船航行系統（可動態調整數量、速度與盤旋範圍）
+       ========================================================================= */
     const seagullsGroup = new THREE.Group();
     scene.add(seagullsGroup);
 
@@ -926,63 +1079,170 @@
       side: THREE.DoubleSide
     });
 
+    const SEAGULL_PRESETS = [
+      { centerX: 0, centerZ: 0, orbitRadius: 11, baseY: 8.5, baseSpeed: 0.36, flapSpeed: 7.5, phase: 0, scale: 1.05 },
+      { centerX: 0, centerZ: 0, orbitRadius: 12.5, baseY: 9.2, baseSpeed: 0.34, flapSpeed: 7.2, phase: 0.7, scale: 0.92 },
+      { centerX: -12, centerZ: -6, orbitRadius: 9.5, baseY: 7.8, baseSpeed: 0.42, flapSpeed: 8.0, phase: 2.1, scale: 0.95 },
+      { centerX: 14, centerZ: -4, orbitRadius: 10.5, baseY: 8.2, baseSpeed: 0.32, flapSpeed: 6.8, phase: 3.8, scale: 1.0 },
+      { centerX: 3, centerZ: 12, orbitRadius: 9.0, baseY: 7.5, baseSpeed: 0.45, flapSpeed: 8.2, phase: 5.0, scale: 0.88 },
+      { centerX: -8, centerZ: 10, orbitRadius: 13.0, baseY: 9.6, baseSpeed: 0.30, flapSpeed: 6.9, phase: 1.4, scale: 1.02 },
+      { centerX: 10, centerZ: 10, orbitRadius: 11.5, baseY: 8.9, baseSpeed: 0.38, flapSpeed: 7.6, phase: 4.2, scale: 0.9 },
+      { centerX: -16, centerZ: 4, orbitRadius: 10.0, baseY: 8.4, baseSpeed: 0.40, flapSpeed: 7.8, phase: 2.8, scale: 0.96 },
+      { centerX: 16, centerZ: -14, orbitRadius: 12.0, baseY: 9.5, baseSpeed: 0.33, flapSpeed: 7.1, phase: 0.3, scale: 1.04 },
+      { centerX: 0, centerZ: -15, orbitRadius: 14.0, baseY: 10.2, baseSpeed: 0.29, flapSpeed: 6.5, phase: 3.1, scale: 1.08 },
+      { centerX: -5, centerZ: -2, orbitRadius: 16.5, baseY: 11.0, baseSpeed: 0.26, flapSpeed: 6.4, phase: 1.9, scale: 0.94 },
+      { centerX: 8, centerZ: 3, orbitRadius: 15.0, baseY: 10.5, baseSpeed: 0.31, flapSpeed: 7.0, phase: 4.8, scale: 0.98 },
+      { centerX: -10, centerZ: -12, orbitRadius: 8.5, baseY: 7.9, baseSpeed: 0.44, flapSpeed: 8.3, phase: 5.7, scale: 0.86 },
+      { centerX: 12, centerZ: 14, orbitRadius: 10.5, baseY: 8.6, baseSpeed: 0.37, flapSpeed: 7.4, phase: 2.4, scale: 0.93 },
+      { centerX: 2, centerZ: -8, orbitRadius: 18.0, baseY: 11.5, baseSpeed: 0.25, flapSpeed: 6.2, phase: 0.9, scale: 1.1 }
+    ];
+
     const seagulls = [];
-    function createSeagull(config) {
-      const birdRoot = new THREE.Group();
+    function rebuildSeagulls(count) {
+      while (seagullsGroup.children.length > 0) {
+        seagullsGroup.remove(seagullsGroup.children[0]);
+      }
+      seagulls.length = 0;
 
-      // 機身/鳥身
-      const body = new THREE.Mesh(new THREE.ConeGeometry(0.18, 0.85, 5), seagullBodyMat);
-      body.rotation.x = Math.PI / 2;
-      birdRoot.add(body);
+      for (let i = 0; i < count; i++) {
+        const cfg = SEAGULL_PRESETS[i % SEAGULL_PRESETS.length];
+        const birdRoot = new THREE.Group();
 
-      // 左右翅膀樞紐，方便做拍翅動畫
-      const leftPivot = new THREE.Group();
-      const leftWing = new THREE.Mesh(new THREE.BoxGeometry(0.75, 0.04, 0.28), seagullWingMat);
-      leftWing.position.set(-0.37, 0, 0);
-      leftPivot.add(leftWing);
-      birdRoot.add(leftPivot);
+        const body = new THREE.Mesh(new THREE.ConeGeometry(0.18, 0.85, 5), seagullBodyMat);
+        body.rotation.x = Math.PI / 2;
+        birdRoot.add(body);
 
-      const rightPivot = new THREE.Group();
-      const rightWing = new THREE.Mesh(new THREE.BoxGeometry(0.75, 0.04, 0.28), seagullWingMat);
-      rightWing.position.set(0.37, 0, 0);
-      rightPivot.add(rightWing);
-      birdRoot.add(rightPivot);
+        const leftPivot = new THREE.Group();
+        const leftWing = new THREE.Mesh(new THREE.BoxGeometry(0.75, 0.04, 0.28), seagullWingMat);
+        leftWing.position.set(-0.37, 0, 0);
+        leftPivot.add(leftWing);
+        birdRoot.add(leftPivot);
 
-      birdRoot.scale.setScalar(config.scale || 1);
-      seagullsGroup.add(birdRoot);
+        const rightPivot = new THREE.Group();
+        const rightWing = new THREE.Mesh(new THREE.BoxGeometry(0.75, 0.04, 0.28), seagullWingMat);
+        rightWing.position.set(0.37, 0, 0);
+        rightPivot.add(rightWing);
+        birdRoot.add(rightPivot);
 
-      seagulls.push({
-        root: birdRoot,
-        leftPivot,
-        rightPivot,
-        centerX: config.centerX,
-        centerZ: config.centerZ,
-        orbitRadius: config.orbitRadius,
-        baseY: config.baseY,
-        speed: config.speed,
-        flapSpeed: config.flapSpeed,
-        phase: config.phase
-      });
+        birdRoot.scale.setScalar(cfg.scale);
+        seagullsGroup.add(birdRoot);
+
+        seagulls.push({
+          root: birdRoot,
+          leftPivot,
+          rightPivot,
+          ...cfg
+        });
+      }
     }
 
-    createSeagull({ centerX: 0, centerZ: 0, orbitRadius: 11, baseY: 8.5, speed: 0.36, flapSpeed: 7.5, phase: 0, scale: 1.05 });
-    createSeagull({ centerX: 0, centerZ: 0, orbitRadius: 12.2, baseY: 9.2, speed: 0.36, flapSpeed: 7.2, phase: 0.7, scale: 0.92 });
-    createSeagull({ centerX: -12, centerZ: -6, orbitRadius: 9, baseY: 7.8, speed: 0.42, flapSpeed: 8.0, phase: 2.1, scale: 0.95 });
-    createSeagull({ centerX: 14, centerZ: -4, orbitRadius: 10, baseY: 8.2, speed: 0.32, flapSpeed: 6.8, phase: 3.8, scale: 1.0 });
-    createSeagull({ centerX: 3, centerZ: 12, orbitRadius: 8.5, baseY: 7.5, speed: 0.45, flapSpeed: 8.2, phase: 5.0, scale: 0.88 });
+    // 巡航小帆船群組
+    const sailboatsGroup = new THREE.Group();
+    scene.add(sailboatsGroup);
 
-    // 收集所有夜間會發光的燈光材質，方便日夜切換
-    const nightEmissiveMaterials = [];
+    const BOAT_PRESETS = [
+      { orbitRadius: 9.5, speed: 0.14, phase: 0.4, dir: 1, sailColor: 0xffffff, hullColor: 0xb45309, targetIndex: 0 },
+      { orbitRadius: 18.5, speed: -0.09, phase: 2.3, dir: -1, sailColor: 0xfef08a, hullColor: 0x0284c7, targetIndex: -1 },
+      { orbitRadius: 8.2, speed: 0.16, phase: 4.1, dir: 1, sailColor: 0xfecdd3, hullColor: 0xbe123c, targetIndex: 1 },
+      { orbitRadius: 24.0, speed: 0.07, phase: 1.2, dir: 1, sailColor: 0xbae6fd, hullColor: 0x334155, targetIndex: -1 },
+      { orbitRadius: 8.0, speed: -0.15, phase: 5.2, dir: -1, sailColor: 0xd9f99d, hullColor: 0x15803d, targetIndex: 2 },
+      { orbitRadius: 14.0, speed: 0.11, phase: 3.3, dir: 1, sailColor: 0xfed7aa, hullColor: 0x9a3412, targetIndex: 3 }
+    ];
+
+    const sailboats = [];
+    const boatLanternMats = [];
+
+    function rebuildSailboats(count) {
+      while (sailboatsGroup.children.length > 0) {
+        sailboatsGroup.remove(sailboatsGroup.children[0]);
+      }
+      sailboats.length = 0;
+      boatLanternMats.length = 0;
+
+      const mastMat = new THREE.MeshStandardMaterial({ color: 0x78350f, roughness: 0.8, flatShading: true });
+      const wakeMat = new THREE.MeshBasicMaterial({
+        color: 0xffffff,
+        transparent: true,
+        opacity: 0.48,
+        side: THREE.DoubleSide
+      });
+
+      for (let i = 0; i < count; i++) {
+        const cfg = BOAT_PRESETS[i % BOAT_PRESETS.length];
+        const boat = new THREE.Group();
+
+        const hullMat = new THREE.MeshStandardMaterial({
+          color: cfg.hullColor,
+          roughness: 0.55,
+          flatShading: true
+        });
+        const hull = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.18, 1.85, 6), hullMat);
+        hull.rotation.x = Math.PI / 2;
+        hull.scale.set(1.15, 1, 0.72);
+        hull.position.y = 0.16;
+        hull.castShadow = true;
+        boat.add(hull);
+
+        const deck = new THREE.Mesh(
+          new THREE.BoxGeometry(0.52, 0.08, 1.35),
+          new THREE.MeshStandardMaterial({ color: 0xfde68a, roughness: 0.7, flatShading: true })
+        );
+        deck.position.y = 0.28;
+        boat.add(deck);
+
+        const mast = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.045, 1.9, 5), mastMat);
+        mast.position.set(0, 1.15, 0.05);
+        mast.castShadow = true;
+        boat.add(mast);
+
+        const sailMat = new THREE.MeshStandardMaterial({
+          color: cfg.sailColor,
+          roughness: 0.5,
+          flatShading: true,
+          side: THREE.DoubleSide
+        });
+        const sailGeo = new THREE.ConeGeometry(0.75, 1.55, 3);
+        const sail = new THREE.Mesh(sailGeo, sailMat);
+        sail.position.set(0, 1.18, -0.22);
+        sail.scale.set(0.18, 1, 1);
+        sail.castShadow = true;
+        boat.add(sail);
+
+        const lanternMat = new THREE.MeshStandardMaterial({
+          color: 0xfef08a,
+          emissive: 0xf59e0b,
+          emissiveIntensity: appState.timeOfDay === 'night' ? 1.8 : 0.3,
+          flatShading: true
+        });
+        boatLanternMats.push(lanternMat);
+        const lantern = new THREE.Mesh(new THREE.OctahedronGeometry(0.1, 0), lanternMat);
+        lantern.position.set(0, 0.45, 0.78);
+        boat.add(lantern);
+
+        const wakeGeo = new THREE.RingGeometry(0.25, 0.55, 6);
+        wakeGeo.rotateX(-Math.PI / 2);
+        const wake = new THREE.Mesh(wakeGeo, wakeMat);
+        wake.position.set(0, 0.06, -0.95);
+        wake.scale.set(0.8, 1, 1.6);
+        boat.add(wake);
+
+        sailboatsGroup.add(boat);
+        sailboats.push({
+          root: boat,
+          wake,
+          ...cfg
+        });
+      }
+    }
 
     /* =========================================================================
-       3. 程式化 Low-Poly 六邊形島嶼、建築與自然景觀建模器
+       3. 程式化 Low-Poly 六邊形島嶼、8 款建築與自然景觀建模器
        ========================================================================= */
     const islandsGroup = new THREE.Group();
     scene.add(islandsGroup);
 
     const islandObjects = new Map();
 
-    // 建立建築模型（夜間會自動點亮窗戶／燈塔燈光）
     function buildStructure(type, hexColor) {
       const group = new THREE.Group();
       const mainMat = new THREE.MeshStandardMaterial({
@@ -992,6 +1252,8 @@
       });
       const whiteMat = new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.5, flatShading: true });
       const darkMat = new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.6, flatShading: true });
+      const woodMat = new THREE.MeshStandardMaterial({ color: 0x92400e, roughness: 0.75, flatShading: true });
+      const stoneMat = new THREE.MeshStandardMaterial({ color: 0x94a3b8, roughness: 0.85, flatShading: true });
       const glassMat = new THREE.MeshStandardMaterial({
         color: 0xbae6fd,
         emissive: 0x38bdf8,
@@ -1147,12 +1409,197 @@
         const lensGlow = new THREE.Mesh(new THREE.SphereGeometry(0.22, 6, 6), warmLightMat);
         lensGlow.position.set(0, 3.35, 1.5);
         group.add(lensGlow);
+
+      } else if (type === 'windmill') {
+        /* 6. 🎡 風車磨坊（石砌底座 + 白色風車塔 + 動態旋轉木質四葉風車） */
+        const stoneBase = new THREE.Mesh(new THREE.CylinderGeometry(1.25, 1.5, 1.0, 6), stoneMat);
+        stoneBase.position.y = 0.5;
+        stoneBase.castShadow = true;
+        group.add(stoneBase);
+
+        const towerBody = new THREE.Mesh(new THREE.CylinderGeometry(0.85, 1.25, 2.7, 6), whiteMat);
+        towerBody.position.y = 2.35;
+        towerBody.castShadow = true;
+        group.add(towerBody);
+
+        const capRoof = new THREE.Mesh(new THREE.ConeGeometry(1.02, 1.15, 6), mainMat);
+        capRoof.position.y = 4.25;
+        capRoof.castShadow = true;
+        group.add(capRoof);
+
+        // 磨坊木門與暖光小窗
+        const millDoor = new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.9, 0.2), woodMat);
+        millDoor.position.set(0, 0.45, 1.32);
+        group.add(millDoor);
+
+        const millWin = new THREE.Mesh(new THREE.BoxGeometry(0.4, 0.4, 0.18), warmLightMat);
+        millWin.position.set(0, 2.4, 1.02);
+        group.add(millWin);
+
+        // 旋轉葉輪樞紐
+        const hubPivot = new THREE.Group();
+        hubPivot.position.set(0, 3.35, 1.08);
+
+        const hubCap = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.22, 0.35, 6), darkMat);
+        hubCap.rotation.x = Math.PI / 2;
+        hubPivot.add(hubCap);
+
+        // 四片十字風車葉片（木桿 + 主色調帆布格）
+        for (let i = 0; i < 4; i++) {
+          const bladeArm = new THREE.Group();
+          bladeArm.rotation.z = (i * Math.PI) / 2;
+
+          const spar = new THREE.Mesh(new THREE.BoxGeometry(0.1, 2.35, 0.08), woodMat);
+          spar.position.y = 1.15;
+          spar.castShadow = true;
+          bladeArm.add(spar);
+
+          const sailPanel = new THREE.Mesh(new THREE.BoxGeometry(0.55, 1.65, 0.04), mainMat);
+          sailPanel.position.set(0.24, 1.35, 0.02);
+          sailPanel.castShadow = true;
+          bladeArm.add(sailPanel);
+
+          hubPivot.add(bladeArm);
+        }
+
+        group.add(hubPivot);
+        windmillBladesList.push(hubPivot);
+
+      } else if (type === 'cafe') {
+        /* 7. ☕ 海邊咖啡屋（木棧露台 + 咖啡館小屋 + 遮陽傘與咖啡桌椅） */
+        const patioDeck = new THREE.Mesh(new THREE.CylinderGeometry(2.35, 2.45, 0.22, 6), woodMat);
+        patioDeck.position.y = 0.11;
+        patioDeck.receiveShadow = true;
+        patioDeck.castShadow = true;
+        group.add(patioDeck);
+
+        const cafeWall = new THREE.Mesh(new THREE.BoxGeometry(2.0, 1.55, 1.45), whiteMat);
+        cafeWall.position.set(0, 0.98, -0.45);
+        cafeWall.castShadow = true;
+        group.add(cafeWall);
+
+        const cafeRoof = new THREE.Mesh(new THREE.BoxGeometry(2.25, 0.26, 1.7), mainMat);
+        cafeRoof.position.set(0, 1.88, -0.45);
+        cafeRoof.castShadow = true;
+        group.add(cafeRoof);
+
+        // 屋頂招牌咖啡杯造型
+        const cupBody = new THREE.Mesh(new THREE.CylinderGeometry(0.26, 0.2, 0.38, 6), mainMat);
+        cupBody.position.set(0, 2.2, -0.45);
+        cupBody.castShadow = true;
+        group.add(cupBody);
+
+        // 吧台櫥窗與溫暖燈光
+        const counterWin = new THREE.Mesh(new THREE.BoxGeometry(1.35, 0.72, 0.15), warmLightMat);
+        counterWin.position.set(0, 1.05, 0.28);
+        group.add(counterWin);
+
+        // 條紋遮陽棚
+        const awning = new THREE.Mesh(new THREE.BoxGeometry(1.9, 0.12, 0.75), mainMat);
+        awning.position.set(0, 1.52, 0.58);
+        awning.rotation.x = 0.26;
+        awning.castShadow = true;
+        group.add(awning);
+
+        // 露台遮陽傘與小圓桌
+        const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 1.65, 5), whiteMat);
+        pole.position.set(0.85, 1.0, 1.05);
+        group.add(pole);
+
+        const umbrella = new THREE.Mesh(new THREE.ConeGeometry(0.88, 0.42, 6), mainMat);
+        umbrella.position.set(0.85, 1.85, 1.05);
+        umbrella.castShadow = true;
+        group.add(umbrella);
+
+        const tableTop = new THREE.Mesh(new THREE.CylinderGeometry(0.38, 0.38, 0.08, 6), whiteMat);
+        tableTop.position.set(0.85, 0.65, 1.05);
+        group.add(tableTop);
+
+        // 左側第二張戶外小圓桌
+        const table2 = new THREE.Mesh(new THREE.CylinderGeometry(0.35, 0.35, 0.08, 6), whiteMat);
+        table2.position.set(-0.85, 0.65, 1.05);
+        group.add(table2);
+        const leg2 = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.08, 0.45, 5), darkMat);
+        leg2.position.set(-0.85, 0.42, 1.05);
+        group.add(leg2);
+
+      } else if (type === 'torii') {
+        /* 8. ⛩️ 日式鳥居（雙主柱 + 貫梁 + 反翹笠木 + 兩側夜間發光石燈籠） */
+        const pillarPositions = [-1.05, 1.05];
+        pillarPositions.forEach((px) => {
+          // 黑色龜腹底座
+          const baseStone = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.34, 0.45, 6), darkMat);
+          baseStone.position.set(px, 0.22, 0);
+          baseStone.castShadow = true;
+          group.add(baseStone);
+
+          // 主柱（套用使用者自訂主色調，預設朱紅）
+          const pillar = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.24, 3.3, 6), mainMat);
+          pillar.position.set(px, 1.85, 0);
+          pillar.castShadow = true;
+          group.add(pillar);
+        });
+
+        // 下層橫梁（貫 Nuki）
+        const nuki = new THREE.Mesh(new THREE.BoxGeometry(3.0, 0.22, 0.22), mainMat);
+        nuki.position.set(0, 2.75, 0);
+        nuki.castShadow = true;
+        group.add(nuki);
+
+        // 中央額束（匾額柱）
+        const gakuzuka = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.55, 0.24), mainMat);
+        gakuzuka.position.set(0, 3.1, 0);
+        group.add(gakuzuka);
+
+        // 上層島木（Shimaki）
+        const shimaki = new THREE.Mesh(new THREE.BoxGeometry(3.45, 0.26, 0.32), mainMat);
+        shimaki.position.set(0, 3.45, 0);
+        shimaki.castShadow = true;
+        group.add(shimaki);
+
+        // 最頂部深色反翹笠木（Kasagi）與兩端翹角
+        const kasagi = new THREE.Mesh(new THREE.BoxGeometry(3.85, 0.22, 0.44), darkMat);
+        kasagi.position.set(0, 3.68, 0);
+        kasagi.castShadow = true;
+        group.add(kasagi);
+
+        const leftTip = new THREE.Mesh(new THREE.BoxGeometry(0.45, 0.2, 0.44), darkMat);
+        leftTip.position.set(-1.95, 3.74, 0);
+        leftTip.rotation.z = -0.22;
+        group.add(leftTip);
+
+        const rightTip = new THREE.Mesh(new THREE.BoxGeometry(0.45, 0.2, 0.44), darkMat);
+        rightTip.position.set(1.95, 3.74, 0);
+        rightTip.rotation.z = 0.22;
+        group.add(rightTip);
+
+        // 參道石板階梯
+        const step1 = new THREE.Mesh(new THREE.BoxGeometry(1.5, 0.12, 2.4), stoneMat);
+        step1.position.set(0, 0.06, 0.2);
+        step1.receiveShadow = true;
+        group.add(step1);
+
+        // 兩側日式石燈籠（夜晚自動亮起暖黃火光）
+        [-1.55, 1.55].forEach((lx) => {
+          const lanternBase = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.28, 0.85, 6), stoneMat);
+          lanternBase.position.set(lx, 0.42, 1.15);
+          lanternBase.castShadow = true;
+          group.add(lanternBase);
+
+          const fireBox = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.32, 0.32), warmLightMat);
+          fireBox.position.set(lx, 1.0, 1.15);
+          group.add(fireBox);
+
+          const lanternRoof = new THREE.Mesh(new THREE.ConeGeometry(0.38, 0.32, 6), stoneMat);
+          lanternRoof.position.set(lx, 1.32, 1.15);
+          lanternRoof.castShadow = true;
+          group.add(lanternRoof);
+        });
       }
 
       return group;
     }
 
-    // 建立自然景觀物件
     function buildNatureItems(natureList) {
       const group = new THREE.Group();
       const trunkMat = new THREE.MeshStandardMaterial({ color: 0x92400e, roughness: 0.8, flatShading: true });
@@ -1263,12 +1710,11 @@
       return group;
     }
 
-    // 建立單一座六邊形島嶼 3D 群組
     function createHexIslandMesh(data) {
       const root = new THREE.Group();
       root.userData.islandId = data.id;
 
-      // 1. 六邊形沙灘底座（6 邊圓柱）
+      // 1. 六邊形沙灘底座
       const sandGeo = new THREE.CylinderGeometry(3.85, 4.35, 0.75, 6);
       const sandMat = new THREE.MeshStandardMaterial({
         color: 0xfde68a,
@@ -1281,7 +1727,7 @@
       sandMesh.castShadow = true;
       root.add(sandMesh);
 
-      // 2. 六邊形草地高台（6 邊圓柱）
+      // 2. 六邊形草地高台
       const grassGeo = new THREE.CylinderGeometry(3.0, 3.3, 0.45, 6);
       const grassMat = new THREE.MeshStandardMaterial({
         color: 0x4ade80,
@@ -1294,7 +1740,7 @@
       grassMesh.castShadow = true;
       root.add(grassMesh);
 
-      // 3. 六邊形浪花邊框（6 邊環狀）
+      // 3. 六邊形浪花邊框
       const foamGeo = new THREE.RingGeometry(4.4, 4.78, 6);
       foamGeo.rotateX(-Math.PI / 2);
       const foamMat = new THREE.MeshBasicMaterial({
@@ -1353,6 +1799,8 @@
 
     function rebuildAllIslands() {
       nightEmissiveMaterials.length = 0;
+      windmillBladesList.length = 0;
+
       while (islandsGroup.children.length > 0) {
         islandsGroup.remove(islandsGroup.children[0]);
       }
@@ -1449,36 +1897,130 @@
         nightSkyGroup.visible = false;
       }
 
-      // 切換建築窗戶與燈光亮度
       nightEmissiveMaterials.forEach(({ mat, dayIntensity, nightIntensity }) => {
         mat.emissiveIntensity = isNight ? nightIntensity : dayIntensity;
       });
 
-      showToast(isNight ? '🌙 已切換為黑夜模式，建築燈光已點亮' : '☀️ 已切換為白天模式');
+      boatLanternMats.forEach((mat) => {
+        mat.emissiveIntensity = isNight ? 1.8 : 0.3;
+      });
+
+      showToast(isNight ? '🌙 已切換為黑夜模式，建築窗燈、石燈籠與帆船夜燈已點亮' : '☀️ 已切換為白天模式');
     }
 
     btnTimeDay.addEventListener('click', () => setTimeOfDay('day'));
     btnTimeNight.addEventListener('click', () => setTimeOfDay('night'));
 
     /* =========================================================================
-       5. 滑鼠點擊 3D 射線偵測與模式互動
+       5. 3D 海面直接拖曳島嶼位置 ＋ 射線點擊偵測
        ========================================================================= */
     const raycaster = new THREE.Raycaster();
     const pointer = new THREE.Vector2();
+    const dragPlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0); // y = 0 海平面
+    const dragIntersectPoint = new THREE.Vector3();
+    const dragOffset = new THREE.Vector3();
+
     let pointerDownPos = { x: 0, y: 0 };
+    let draggingIslandId = null;
+    let hasDraggedMoved = false;
 
-    renderer.domElement.addEventListener('pointerdown', (e) => {
-      pointerDownPos = { x: e.clientX, y: e.clientY };
-    });
-
-    renderer.domElement.addEventListener('pointerup', (e) => {
-      const dist = Math.hypot(e.clientX - pointerDownPos.x, e.clientY - pointerDownPos.y);
-      if (dist > 6) return;
-
+    function updatePointerCoords(e) {
       const rect = renderer.domElement.getBoundingClientRect();
       pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
       pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+    }
 
+    renderer.domElement.addEventListener('pointerdown', (e) => {
+      if (e.button !== 0) return;
+      pointerDownPos = { x: e.clientX, y: e.clientY };
+      hasDraggedMoved = false;
+
+      if (appState.mode === 'edit') {
+        updatePointerCoords(e);
+        raycaster.setFromCamera(pointer, camera);
+        const intersects = raycaster.intersectObjects(islandsGroup.children, true);
+
+        if (intersects.length > 0) {
+          const hitId = intersects[0].object.userData.islandId;
+          const island = appState.islands.find((item) => item.id === hitId);
+          if (hitId && island) {
+            draggingIslandId = hitId;
+            controls.enabled = false;
+            selectIsland(hitId);
+
+            if (raycaster.ray.intersectPlane(dragPlane, dragIntersectPoint)) {
+              dragOffset.set(island.x - dragIntersectPoint.x, 0, island.z - dragIntersectPoint.z);
+            } else {
+              dragOffset.set(0, 0, 0);
+            }
+            renderer.domElement.style.cursor = 'grabbing';
+          }
+        }
+      }
+    });
+
+    window.addEventListener('pointermove', (e) => {
+      if (draggingIslandId && appState.mode === 'edit') {
+        const dist = Math.hypot(e.clientX - pointerDownPos.x, e.clientY - pointerDownPos.y);
+        if (dist > 3) hasDraggedMoved = true;
+
+        updatePointerCoords(e);
+        raycaster.setFromCamera(pointer, camera);
+
+        if (raycaster.ray.intersectPlane(dragPlane, dragIntersectPoint)) {
+          const island = appState.islands.find((item) => item.id === draggingIslandId);
+          if (island) {
+            const clampedX = Math.max(-36, Math.min(36, Math.round((dragIntersectPoint.x + dragOffset.x) * 2) / 2));
+            const clampedZ = Math.max(-36, Math.min(36, Math.round((dragIntersectPoint.z + dragOffset.z) * 2) / 2));
+
+            island.x = clampedX;
+            island.z = clampedZ;
+
+            const obj = islandObjects.get(island.id);
+            if (obj) {
+              obj.root.position.x = clampedX;
+              obj.root.position.z = clampedZ;
+            }
+
+            if (appState.selectedId === island.id) {
+              rangeX.value = clampedX;
+              rangeZ.value = clampedZ;
+              valX.textContent = clampedX;
+              valZ.textContent = clampedZ;
+            }
+          }
+        }
+        return;
+      }
+
+      if (e.target === renderer.domElement) {
+        updatePointerCoords(e);
+        raycaster.setFromCamera(pointer, camera);
+        const intersects = raycaster.intersectObjects(islandsGroup.children, true);
+        if (intersects.length > 0) {
+          renderer.domElement.style.cursor = appState.mode === 'edit' ? 'move' : 'pointer';
+        } else {
+          renderer.domElement.style.cursor = 'grab';
+        }
+      }
+    });
+
+    window.addEventListener('pointerup', (e) => {
+      if (draggingIslandId) {
+        if (hasDraggedMoved) {
+          saveState();
+        }
+        draggingIslandId = null;
+        controls.enabled = true;
+        renderer.domElement.style.cursor = 'move';
+        return;
+      }
+
+      if (e.target !== renderer.domElement) return;
+      const dist = Math.hypot(e.clientX - pointerDownPos.x, e.clientY - pointerDownPos.y);
+      if (dist > 6) return;
+
+      updatePointerCoords(e);
       raycaster.setFromCamera(pointer, camera);
       const intersects = raycaster.intersectObjects(islandsGroup.children, true);
 
@@ -1488,16 +2030,6 @@
           handleIslandInteract(hitId);
         }
       }
-    });
-
-    renderer.domElement.addEventListener('pointermove', (e) => {
-      const rect = renderer.domElement.getBoundingClientRect();
-      pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
-      pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
-
-      raycaster.setFromCamera(pointer, camera);
-      const intersects = raycaster.intersectObjects(islandsGroup.children, true);
-      renderer.domElement.style.cursor = intersects.length > 0 ? 'pointer' : 'grab';
     });
 
     function handleIslandInteract(id) {
@@ -1519,7 +2051,7 @@
     }
 
     /* =========================================================================
-       6. 編輯器面板控制與雙向資料綁定
+       6. 右側編輯器面板控制與雙向資料綁定
        ========================================================================= */
     const editorPanel = document.getElementById('editor-panel');
     const inputName = document.getElementById('input-name');
@@ -1683,7 +2215,67 @@
     document.getElementById('btn-close-panel').addEventListener('click', closeEditorPanel);
 
     /* =========================================================================
-       7. 頂部工具列按鈕：模式切換、新增、刪除、匯出/匯入、重設
+       7. 左下角海鷗與帆船生態微調控制
+       ========================================================================= */
+    const oceanControlCard = document.getElementById('ocean-control-card');
+    const oceanCardToggle = document.getElementById('ocean-card-toggle');
+    const oceanCardArrow = document.getElementById('ocean-card-arrow');
+
+    oceanCardToggle.addEventListener('click', () => {
+      oceanControlCard.classList.toggle('collapsed');
+      oceanCardArrow.textContent = oceanControlCard.classList.contains('collapsed') ? '▸' : '▾';
+    });
+
+    const rangeGullCount = document.getElementById('range-gull-count');
+    const rangeGullSpeed = document.getElementById('range-gull-speed');
+    const rangeGullRadius = document.getElementById('range-gull-radius');
+    const rangeBoatCount = document.getElementById('range-boat-count');
+
+    const valGullCount = document.getElementById('val-gull-count');
+    const valGullSpeed = document.getElementById('val-gull-speed');
+    const valGullRadius = document.getElementById('val-gull-radius');
+    const valBoatCount = document.getElementById('val-boat-count');
+
+    function syncOceanLifeUI() {
+      rangeGullCount.value = appState.oceanLife.gullCount;
+      rangeGullSpeed.value = appState.oceanLife.gullSpeed;
+      rangeGullRadius.value = appState.oceanLife.gullRadius;
+      rangeBoatCount.value = appState.oceanLife.boatCount;
+
+      valGullCount.textContent = `${appState.oceanLife.gullCount} 隻`;
+      valGullSpeed.textContent = `${Number(appState.oceanLife.gullSpeed).toFixed(1)}x`;
+      valGullRadius.textContent = `${Number(appState.oceanLife.gullRadius).toFixed(1)}x`;
+      valBoatCount.textContent = `${appState.oceanLife.boatCount} 艘`;
+    }
+
+    rangeGullCount.addEventListener('input', () => {
+      appState.oceanLife.gullCount = parseInt(rangeGullCount.value, 10);
+      valGullCount.textContent = `${appState.oceanLife.gullCount} 隻`;
+      rebuildSeagulls(appState.oceanLife.gullCount);
+      saveState();
+    });
+
+    rangeGullSpeed.addEventListener('input', () => {
+      appState.oceanLife.gullSpeed = parseFloat(rangeGullSpeed.value);
+      valGullSpeed.textContent = `${appState.oceanLife.gullSpeed.toFixed(1)}x`;
+      saveState();
+    });
+
+    rangeGullRadius.addEventListener('input', () => {
+      appState.oceanLife.gullRadius = parseFloat(rangeGullRadius.value);
+      valGullRadius.textContent = `${appState.oceanLife.gullRadius.toFixed(1)}x`;
+      saveState();
+    });
+
+    rangeBoatCount.addEventListener('input', () => {
+      appState.oceanLife.boatCount = parseInt(rangeBoatCount.value, 10);
+      valBoatCount.textContent = `${appState.oceanLife.boatCount} 艘`;
+      rebuildSailboats(appState.oceanLife.boatCount);
+      saveState();
+    });
+
+    /* =========================================================================
+       8. 頂部工具列按鈕：模式切換、新增、刪除、匯出/匯入、重設
        ========================================================================= */
     const btnModeEdit = document.getElementById('btn-mode-edit');
     const btnModePreview = document.getElementById('btn-mode-preview');
@@ -1695,8 +2287,8 @@
       if (newMode === 'edit') {
         btnModeEdit.classList.add('active');
         btnModePreview.classList.remove('preview-active');
-        modeSubtitle.textContent = '目前為「編輯模式」：點擊六邊形島嶼可調整外觀與網址';
-        bottomHint.textContent = '🖱️ 左鍵拖曳：旋轉視角 ｜ 滾輪：縮放遠近 ｜ 右鍵拖曳：平移海面 ｜ 點擊六邊形島嶼：選取編輯';
+        modeSubtitle.textContent = '目前為「編輯模式」：可直接在海面拖曳島嶼，或點擊調整外觀與網址';
+        bottomHint.textContent = '🖱️ 按住島嶼拖曳：直接在海面移動位置 ｜ 空白處拖曳：旋轉視角 ｜ 滾輪：縮放遠近';
       } else {
         btnModeEdit.classList.remove('active');
         btnModePreview.classList.add('preview-active');
@@ -1717,7 +2309,6 @@
     document.getElementById('btn-add-island').addEventListener('click', () => {
       if (appState.mode !== 'edit') setMode('edit');
 
-      const buildingTypes = ['lighthouse', 'castle', 'modern', 'cabin', 'observatory'];
       const palette = ['#ef4444', '#f59e0b', '#10b981', '#0ea5e9', '#8b5cf6'];
       const index = appState.islands.length + 1;
 
@@ -1731,7 +2322,7 @@
         z: Math.round(Math.sin(angle) * radius * 2) / 2,
         scale: 1.0,
         rotation: Math.floor(Math.random() * 6) * 60,
-        buildingType: buildingTypes[index % buildingTypes.length],
+        buildingType: ALL_BUILDING_TYPES[index % ALL_BUILDING_TYPES.length],
         buildingColor: palette[index % palette.length],
         nature: ['palm', 'rock']
       };
@@ -1740,7 +2331,7 @@
       saveState();
       rebuildAllIslands();
       selectIsland(newIsland.id);
-      showToast(`已新增「${newIsland.name}」！`);
+      showToast(`已新增「${newIsland.name}」！可直接按住拖曳移動位置`);
     });
 
     document.getElementById('btn-delete-island').addEventListener('click', () => {
@@ -1757,7 +2348,11 @@
     });
 
     document.getElementById('btn-export').addEventListener('click', () => {
-      const dataStr = JSON.stringify(appState.islands, null, 2);
+      const payload = {
+        islands: appState.islands,
+        oceanLife: appState.oceanLife
+      };
+      const dataStr = JSON.stringify(payload, null, 2);
       const blob = new Blob([dataStr], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
@@ -1765,7 +2360,7 @@
       a.download = `hex-ocean-islands-${new Date().toISOString().slice(0, 10)}.json`;
       a.click();
       URL.revokeObjectURL(url);
-      showToast('已匯出六邊形島嶼設定檔 (.json)！');
+      showToast('已匯出六邊形島嶼與生態設定檔 (.json)！');
     });
 
     const importFileInput = document.getElementById('import-file-input');
@@ -1780,10 +2375,11 @@
       reader.onload = (event) => {
         try {
           const parsed = JSON.parse(event.target.result);
-          if (!Array.isArray(parsed)) {
+          const rawList = Array.isArray(parsed) ? parsed : (parsed && Array.isArray(parsed.islands) ? parsed.islands : null);
+          if (!rawList) {
             throw new Error('格式不符');
           }
-          appState.islands = parsed.map((item, idx) => ({
+          appState.islands = rawList.map((item, idx) => ({
             id: item.id || 'hex-island-' + Date.now() + '-' + idx,
             name: String(item.name || `匯入島嶼 #${idx + 1}`),
             url: String(item.url || ''),
@@ -1791,14 +2387,22 @@
             z: Number(item.z) || 0,
             scale: Math.min(2.2, Math.max(0.6, Number(item.scale) || 1)),
             rotation: Number(item.rotation) || 0,
-            buildingType: ['lighthouse', 'castle', 'modern', 'cabin', 'observatory'].includes(item.buildingType)
+            buildingType: ALL_BUILDING_TYPES.includes(item.buildingType)
               ? item.buildingType
               : 'lighthouse',
             buildingColor: /^#[0-9a-fA-F]{6}$/.test(item.buildingColor) ? item.buildingColor : '#ef4444',
             nature: Array.isArray(item.nature) ? item.nature : []
           }));
+
+          if (parsed && parsed.oceanLife) {
+            appState.oceanLife = { ...DEFAULT_OCEAN_LIFE, ...parsed.oceanLife };
+          }
+
           saveState();
           closeEditorPanel();
+          syncOceanLifeUI();
+          rebuildSeagulls(appState.oceanLife.gullCount);
+          rebuildSailboats(appState.oceanLife.boatCount);
           rebuildAllIslands();
           showToast(`成功匯入 ${appState.islands.length} 座六邊形島嶼！`);
         } catch (err) {
@@ -1811,17 +2415,21 @@
     });
 
     document.getElementById('btn-reset').addEventListener('click', () => {
-      const ok = confirm('確定要重設為初始的 4 座六邊形範例島嶼嗎？目前的自訂修改將會被覆蓋。');
+      const ok = confirm('確定要重設為初始的 5 座六邊形範例島嶼與預設海鷗帆船嗎？目前的自訂修改將會被覆蓋。');
       if (!ok) return;
       appState.islands = JSON.parse(JSON.stringify(DEFAULT_ISLANDS));
+      appState.oceanLife = { ...DEFAULT_OCEAN_LIFE };
       saveState();
       closeEditorPanel();
+      syncOceanLifeUI();
+      rebuildSeagulls(appState.oceanLife.gullCount);
+      rebuildSailboats(appState.oceanLife.boatCount);
       rebuildAllIslands();
       showToast('已還原為預設六邊形海洋島嶼！');
     });
 
     /* =========================================================================
-       8. 視窗縮放適應與 60FPS 動畫主迴圈（海浪、白雲／星空、海鷗、島嶼標籤）
+       9. 視窗縮放適應與 60FPS 動畫主迴圈（海浪、雲朵/星空、風車葉片、海鷗、帆船、島嶼）
        ========================================================================= */
     window.addEventListener('resize', () => {
       camera.aspect = window.innerWidth / window.innerHeight;
@@ -1855,27 +2463,65 @@
         starMat.opacity = 0.72 + Math.sin(elapsed * 2.2) * 0.22;
       }
 
-      // 3. 海鷗盤旋飛翔與拍翅動畫（白天與黑夜皆飛翔）
-      seagulls.forEach((bird) => {
-        const angle = elapsed * bird.speed + bird.phase;
-        const nextAngle = angle + 0.05;
+      // 3. 風車磨坊葉片持續順時針微風旋轉
+      windmillBladesList.forEach((hub, idx) => {
+        hub.rotation.z = -elapsed * 1.15 + idx * 0.8;
+      });
 
-        const x = bird.centerX + Math.cos(angle) * bird.orbitRadius;
-        const z = bird.centerZ + Math.sin(angle) * bird.orbitRadius;
+      // 4. 海鷗盤旋飛翔與拍翅動畫
+      const speedMult = appState.oceanLife.gullSpeed;
+      const radiusMult = appState.oceanLife.gullRadius;
+
+      seagulls.forEach((bird) => {
+        const angle = elapsed * bird.baseSpeed * speedMult + bird.phase;
+        const nextAngle = angle + 0.05;
+        const r = bird.orbitRadius * radiusMult;
+
+        const x = bird.centerX + Math.cos(angle) * r;
+        const z = bird.centerZ + Math.sin(angle) * r;
         const y = bird.baseY + Math.sin(elapsed * 1.6 + bird.phase) * 0.65;
 
-        const nx = bird.centerX + Math.cos(nextAngle) * bird.orbitRadius;
-        const nz = bird.centerZ + Math.sin(nextAngle) * bird.orbitRadius;
+        const nx = bird.centerX + Math.cos(nextAngle) * r;
+        const nz = bird.centerZ + Math.sin(nextAngle) * r;
 
         bird.root.position.set(x, y, z);
         bird.root.rotation.y = Math.atan2(nx - x, nz - z);
 
-        const flap = Math.sin(elapsed * bird.flapSpeed + bird.phase) * 0.55;
+        const flap = Math.sin(elapsed * bird.flapSpeed * Math.sqrt(speedMult) + bird.phase) * 0.55;
         bird.leftPivot.rotation.z = flap;
         bird.rightPivot.rotation.z = -flap;
       });
 
-      // 4. 六邊形島嶼輕微浮動與 2D 浮動標籤投影同步
+      // 5. 小帆船沿著海面或指定島嶼周圍巡航動畫
+      sailboats.forEach((boat, idx) => {
+        let cx = 0;
+        let cz = 0;
+        let r = boat.orbitRadius;
+
+        if (boat.targetIndex >= 0 && appState.islands[boat.targetIndex]) {
+          const targetIsland = appState.islands[boat.targetIndex];
+          cx = targetIsland.x;
+          cz = targetIsland.z;
+          r = Math.max(6.8, boat.orbitRadius * (targetIsland.scale * 0.82));
+        }
+
+        const angle = elapsed * boat.speed + boat.phase;
+        const nextAngle = angle + (boat.speed >= 0 ? 0.04 : -0.04);
+
+        const bx = cx + Math.cos(angle) * r;
+        const bz = cz + Math.sin(angle) * r;
+        const nx = cx + Math.cos(nextAngle) * r;
+        const nz = cz + Math.sin(nextAngle) * r;
+
+        boat.root.position.set(bx, Math.sin(elapsed * 2.2 + idx) * 0.07, bz);
+        boat.root.rotation.y = Math.atan2(nx - bx, nz - bz);
+        boat.root.rotation.z = Math.sin(elapsed * 2.5 + idx * 1.7) * 0.07;
+
+        const wakePulse = 0.85 + Math.sin(elapsed * 4.5 + idx) * 0.25;
+        boat.wake.scale.set(0.8 * wakePulse, 1, 1.6 * wakePulse);
+      });
+
+      // 6. 六邊形島嶼輕微浮動與 2D 浮動標籤投影同步
       islandObjects.forEach((obj) => {
         obj.root.position.y = Math.sin(elapsed * 1.8 + obj.phaseOffset) * 0.09;
 
@@ -1901,6 +2547,9 @@
 
     // 啟動初始化
     loadState();
+    syncOceanLifeUI();
+    rebuildSeagulls(appState.oceanLife.gullCount);
+    rebuildSailboats(appState.oceanLife.boatCount);
     rebuildAllIslands();
     animate();
   </script>
